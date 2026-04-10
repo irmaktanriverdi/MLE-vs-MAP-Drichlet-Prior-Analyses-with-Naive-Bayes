@@ -1,0 +1,56 @@
+== Experiment 1: MLE vs MAP Full Dataset ===
+MLE Fit: Logged 7491 zero-probability word-class combinations.
+Method  Accuracy  Precision   Recall       F1
+   MLE  0.953363   0.953245 0.953363 0.950534
+   MAP  0.982063   0.981905 0.982063 0.981822
+
+
+=== Experiment 2: Alpha Sensitivity (MAP) ===
+Alpha  0.01: F1 = 0.9819
+Alpha  0.10: F1 = 0.9837
+Alpha  0.50: F1 = 0.9847
+Alpha  1.00: F1 = 0.9818
+Alpha  2.00: F1 = 0.9808
+Alpha  5.00: F1 = 0.9788
+Alpha 10.00: F1 = 0.9691
+Saved plot to results/alpha_vs_f1.png
+
+=== Experiment 3: Training Size ===
+MLE Fit: Logged 1898 zero-probability word-class combinations.
+Size 10% (N=557) - MLE F1: 0.8839, MAP F1: 0.9712
+MLE Fit: Logged 3088 zero-probability word-class combinations.
+Size 20% (N=1114) - MLE F1: 0.9102, MAP F1: 0.9762
+MLE Fit: Logged 4098 zero-probability word-class combinations.
+Size 30% (N=1672) - MLE F1: 0.9119, MAP F1: 0.9799
+MLE Fit: Logged 5678 zero-probability word-class combinations.
+Size 50% (N=2787) - MLE F1: 0.9315, MAP F1: 0.9772
+MLE Fit: Logged 7491 zero-probability word-class combinations.
+Size 80% (N=4459) - MLE F1: 0.9505, MAP F1: 0.9818
+Saved plot to results/training_size_vs_f1.png
+
+=== Experiment 4: Zero Probability Analysis ===
+Total unique test words with zero probability under MLE: 1844
+10 Example Zero-Probability Words: ['coming', 'far', 'spk', 'da', 'mo', 'dead', 'sleeping', 'sofa', 'bk', '9']
+
+How MAP resolves these zero probabilities:
+    Word Class     MLE Prob     MAP Prob
+  coming   ham 1.501040e-03 1.197796e-03
+  coming  spam 0.000000e+00 5.722461e-05
+     far   ham 4.434892e-04 3.726477e-04
+     far  spam 0.000000e+00 5.722461e-05
+     spk   ham 6.822911e-05 7.985307e-05
+     spk  spam 0.000000e+00 5.722461e-05
+      da   ham 3.889059e-03 3.061034e-03
+      da  spam 0.000000e+00 5.722461e-05
+      mo   ham 1.705728e-04 1.597061e-04
+      mo  spam 0.000000e+00 5.722461e-05
+    dead   ham 2.046873e-04 1.863238e-04
+    dead  spam 0.000000e+00 5.722461e-05
+sleeping   ham 5.458329e-04 4.525007e-04
+sleeping  spam 0.000000e+00 5.722461e-05
+    sofa   ham 2.046873e-04 1.863238e-04
+    sofa  spam 0.000000e+00 5.722461e-05
+      bk   ham 3.411456e-05 5.323538e-05
+      bk  spam 0.000000e+00 5.722461e-05
+       9   ham 6.822911e-04 5.589715e-04
+       9  spam 0.000000e+00 5.722461e-05
